@@ -18,12 +18,12 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 17px/1.4 "Segoe UI",syst
 .hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#141414,#4A2C2A);box-shadow:var(--sh)}
 .hero h1{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:700}
 .hero p{margin:0;font-size:14px;opacity:.85}
-.ring{position:relative;width:76px;height:76px;flex:none}
+.ring{position:relative;width:88px;height:88px;flex:none}
 .ring svg{width:100%;height:100%}
 .ring circle{fill:none;stroke-width:6;stroke-linecap:round}
 .ring .bg{stroke:rgba(255,255,255,.18)}
 .ring .fg{stroke:var(--ac);stroke-dasharray:163.4;stroke-dashoffset:163.4;transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;padding:12px 0 10px;margin-top:4px;background:rgba(245,245,245,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:0 6px 0 14px;box-shadow:var(--sh)}
 .search>svg{width:20px;height:20px;color:var(--mut);flex:none}
@@ -87,7 +87,7 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 17px/1.4 "Segoe UI",syst
 <div class="wrap">
   <header class="hero">
     <div><h1>Lista de Compras</h1><p id="sub">0 de 0 itens no carrinho</p></div>
-    <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="rg" cx="32" cy="32" r="26" transform="rotate(-90 32 32)"/></svg><b id="pc">0%</b></div>
+    <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="rg" cx="32" cy="32" r="26" transform="rotate(-90 32 32)"/></svg><b id="pc">0,00%</b></div>
   </header>
   <div class="top">
     <div class="search">
@@ -104,14 +104,14 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 17px/1.4 "Segoe UI",syst
 <script>
 var KEY="listaCompras.v4",FK="listaCompras.v2.fold",CIRC=163.4;
 var DEF={
-"Mercearia":"Arroz|5 kg;Feijão|3 kg;Açúcar|5 kg;Sal|1 kg;Farinha de trigo|2 kg;Farinha de mandioca|1 kg;Fubá|1 kg;Amaciante p pão|1;Aveia|500 g;Amido de milho|1 cx;Fermento químico|1 un;Fermento biológico|1 sachê;Leite condensado|4;Creme de leite|6;Leite de coco|1;Coco ralado|1;Achocolatado|500 g;Café|2 kg;Batata palha|1;Mel|1;Cereal matinal|1;Espaguete|2 kg;Parafuso|1 kg;Lasanha|1 pct;Macarrão instantâneo|4;Milho / ervilha|2;Milho|1;Molho de tomate|2;Azeitonas|2;Óleo|3 l;Azeite|1 l;Vinagre|1;Vinagre balsâmico|1;Ketchup|1;Maionese|1;Orégano|1;Chimichurri|1;Biscoito maria|1;Biscoito maisena|3;Bolacha recheada|1;Pipoca|1;Saco de balas|1",
+"Mercearia":"Arroz|5 kg;Feijão|3 kg;Açúcar|5 kg;Sal|1 kg;Farinha de trigo|2 kg;Farinha de mandioca|1 kg;Fubá|1 kg;Amaciante p pão|1;Aveia|500 g;Amido de milho|1 cx;Fermento químico|1 un;Fermento biológico|1 sachê;Leite condensado|4;Creme de leite|6;Leite de coco|1;Coco ralado|1;Achocolatado|500 g;Café|2 kg;Batata palha|1;Mel|1;Cereal matinal|1;Espaguete|2 kg;Parafuso|1 kg;Lasanha|1 pct;Macarrão instantâneo|4;Milho / ervilha|2;Milho|1;Molho de tomate|2;Azeitonas|2;Óleo|3 l;Azeite|1 l;Vinagre|1;Vinagre balsâmico|1;Ketchup|1;Maionese|1;Orégano|1;Chimichurri|1;Biscoito maria|1;Biscoito maisena|3;Bolacha recheada|1;Pipoca|1;Saco de balas|1;Leite em pó|1;Todynho|1;Pão sovado|1;Pão de forma|1;Farinha de aveia|1",
 "Carnes":"Peito de frango|2 kg;Coxa/sobrecoxa|3 kg;Carne bovina|4 kg;Carne moída|500 g;Carne suína|3 kg;Peixe|2 kg;Linguiça|1 kg;Bacon|500 g;Carne seca|500 g;Ovos|3 dúzias;Costela salgada|500 g;Pão de queijo|1;Fígado de frango|1 kg",
 "Laticínios":"Leite|12 l;Manteiga|200 g;Requeijão|200 g;Muçarela|500 g;Presunto|500 g;Mortadela|500 g;Iogurte|4;Parmesão|1 pct;Margarina|500 g;Batata frita|1",
 "Verduras e Legumes":"Batata|1 kg;Batata-doce|1 kg;Cenoura|1 kg;Tomate|1 kg;Cebola|2 kg;Abobrinha|500 g;Brócolis|1;Pimentão|3;Alho|1 kg;Alface|1;Repolho|1",
-"Frutas":"Banana|6;Maçã|2;Laranja|6;Uva|1;Mamão|2;Melão|1;Melancia|1;Manga|3;Limão|6;Kiwi|1;Ameixa|2",
+"Frutas":"Banana|6;Maçã|2;Laranja|6;Uva|1;Mamão|2;Melão|1;Melancia|1;Manga|3;Limão|6;Kiwi|1;Ameixa|2;Abacaxi|1",
 "Bebidas":"Vinho|1;Cerveja|6;Refrigerante 2 l|3;Refrigerante mini|24;Energético|1",
 "Limpeza":"Sabão em pó|2 kg;Bucha de banho|1;Amaciante|2;Água sanitária|4;Desinfetante|1;Detergente|8;Multiuso|1;Prestobarba|1;Sabão em barra|1;Álcool líquido|1;Esponjas|1;Papel toalha|1;Bombril|1;Papel alumínio|1;Filme plástico|1;Papel manteiga|1;Palitos|1",
-"Higiene":"Papel higiênico|2 pct;Shampoo|1;Sabonetes|15;Creme dental adulto|1;Creme dental criança|1;Escova de dente|2;Fio dental|1;Cotonetes|1"
+"Higiene":"Papel higiênico|2 pct;Shampoo|1;Sabonetes|15;Creme dental adulto|1;Creme dental criança|1;Escova de dente|2;Fio dental|1;Cotonetes|1;Algodão|1"
 };
 var EM={"Mercearia":"🥫","Carnes":"🥩","Laticínios":"🧀","Verduras e Legumes":"🥦","Frutas":"🍎","Bebidas":"🥤","Limpeza":"🧼","Higiene":"🧴"};
 function sv(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+i+'</svg>'}
@@ -127,7 +127,19 @@ function $(i){return document.getElementById(i)}
 function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function vis(it){if(qs&&norm(it.t).indexOf(qs)<0)return false;return editing||(tab==="comprados"?it.d:!it.d)}
 function fresh(){var c=[];for(var k in DEF)c.push({n:k,i:DEF[k].split(";").map(function(s){var p=s.split("|");return{t:p[0],q:p[1]||"",d:false}})});return c}
-function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){}if(!S||!S.length)S=fresh();fold={};S.forEach(function(c){fold[c.n]=1})}
+var MIG=[[["Mercearia","Leite em pó","1"],["Mercearia","Todynho","1"],["Mercearia","Pão sovado","1"],["Mercearia","Pão de forma","1"],["Mercearia","Farinha de aveia","1"],["Frutas","Abacaxi","1"],["Higiene","Algodão","1"]]],MK="listaCompras.v4.mig";
+function nk(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function migrate(){
+  var m=0;try{m=+localStorage.getItem(MK)||0}catch(e){}
+  if(m>=MIG.length)return;
+  for(var b=m;b<MIG.length;b++)MIG[b].forEach(function(a){
+    var c=S.filter(function(x){return x.n===a[0]})[0];
+    if(!c){c={n:a[0],i:[]};S.push(c)}
+    if(!S.some(function(k){return k.i.some(function(x){return nk(x.t)===nk(a[1])})}))c.i.push({t:a[1],q:a[2],d:false});
+  });
+  save();try{localStorage.setItem(MK,String(MIG.length))}catch(e){}
+}
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){}if(!S||!S.length)S=fresh();migrate();fold={};S.forEach(function(c){fold[c.n]=1})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function saveFold(){try{localStorage.setItem(FK,JSON.stringify(fold))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -156,7 +168,7 @@ function render(){
   $("app").innerHTML=h;
   var p=tot?dn/tot:0;
   $("rg").style.strokeDashoffset=CIRC*(1-p);
-  $("pc").textContent=Math.round(p*100)+"%";
+  $("pc").textContent=(p*100).toFixed(2).replace(".",",")+"%";
   $("sub").textContent=dn+" de "+tot+" itens no carrinho";
   $("c1").textContent=tot-dn;$("c2").textContent=dn;
   $("t1").className="tb"+(tab==="faltam"?" on":"");$("t2").className="tb"+(tab==="comprados"?" on":"");
